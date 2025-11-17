@@ -1,0 +1,99 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 35527
+externalPort = 3002
+
+[[ports]]
+localPort = 35649
+externalPort = 8080
+
+[[ports]]
+localPort = 39109
+externalPort = 6800
+
+[[ports]]
+localPort = 39141
+externalPort = 5000
+
+[[ports]]
+localPort = 40519
+externalPort = 4200
+
+[[ports]]
+localPort = 42139
+externalPort = 8081
+
+[[ports]]
+localPort = 43085
+externalPort = 3003
+
+[[ports]]
+localPort = 43473
+externalPort = 8099
+
+[[ports]]
+localPort = 44139
+externalPort = 3001
+
+[[ports]]
+localPort = 44895
+externalPort = 6000
+
+[[ports]]
+localPort = 45269
+externalPort = 8000
+
+[[ports]]
+localPort = 45753
+externalPort = 8008
+
+[[ports]]
+localPort = 46497
+externalPort = 3000
+
+[[ports]]
+localPort = 46731
+externalPort = 5173
+
+[[ports]]
+localPort = 46821
+externalPort = 9000
+
+[env]
+PORT = "5000"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000

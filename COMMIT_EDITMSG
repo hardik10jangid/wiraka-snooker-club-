@@ -1,0 +1,9 @@
+Improve system performance and page navigation speed
+
+Enhance TanStack Query configuration, replace refetchQueries with invalidateQueries, implement hover-based prefetching, and optimize API endpoints for faster data retrieval and instant page loads.
+
+Replit-Commit-Author: Agent
+Replit-Commit-Session-Id: 99f35e44-d359-4687-bfe1-f0aa90130345
+Replit-Commit-Checkpoint-Type: full_checkpoint
+Replit-Commit-Event-Id: 3da7c857-ebd8-4afe-a2ea-05e1004d3c42
+Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/c3664c49-4ad5-4390-9df4-c7a262cf2420/99f35e44-d359-4687-bfe1-f0aa90130345/MtD0kIo
